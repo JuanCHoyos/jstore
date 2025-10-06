@@ -1,0 +1,86 @@
+<header class="p-4 border-b border-b-gray-300 h-[64px]">
+  <p-button
+    label="Volver a la lista de productos"
+    severity="secondary"
+    size="small"
+    icon="pi pi-arrow-left"
+    iconPos="left"
+    [outlined]="true"
+    (onClick)="back()"
+  ></p-button>
+</header>
+<section class="flex items-center justify-center bg-gray-50 min-h-[calc(100vh-64px)] h-full">
+  @if(query.isSuccess() && query.data()) {
+  <article class="flex flex-col md:flex-row gap-8 px-4 py-8">
+    <div class="w-[360px] min-w-[360px] object-contain mx-auto">
+      <img
+        [src]="'https://primefaces.org/cdn/primeng/images/demo/product/' + query.data()?.urlImage"
+        onerror="this.src='assets/not-found.png';"
+        [alt]="query.data()?.name"
+        class="w-full h-full"
+        [style.view-transition-name]="query.data()?._id"
+      />
+    </div>
+    <div class="flex flex-col gap-4">
+      <div>
+        <ui-title [heading]="Heading.h2">
+          <span class="text-3xl">{{ query.data()?.name }}</span>
+        </ui-title>
+        <p class="text-xl font-semibold text-[var(--p-primary-color)]">
+          {{ query.data()?.price | currency : 'COP' }}
+        </p>
+      </div>
+      <div class="bg-white rounded px-4 py-8">
+        <div class="flex items-center gap-2">
+          <div class="size-16 flex items-center justify-center bg-gray-100 rounded-full">
+            <span class="text-2xl"><ui-icon name="lucideTrendingUp"></ui-icon></span>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Stock disponible</p>
+            <p class="text-lg font-semibold">{{ query.data()?.stock }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-8">
+        <ui-title [heading]="Heading.h2">Descripción</ui-title>
+        <p class="text-sm text-gray-500">
+          {{ query.data()?.description ?? 'Sin Descripción' }}
+        </p>
+      </div>
+
+      <div class="w-full flex flex-col md:flex-row items-center gap-2 fluid">
+        <p-button
+          label="Editar producto"
+          icon="pi pi-pen-to-square"
+          size="small"
+          class="w-full"
+          [fluid]="true"
+          (onClick)="openProductAddEditDialog(query.data())"
+        />
+        <p-button
+          label="Editar producto"
+          icon="pi pi-trash"
+          size="small"
+          class="w-full"
+          severity="danger"
+          [outlined]="true"
+          [fluid]="true"
+          (onClick)="onDelete([query.data()!])"
+        />
+      </div>
+    </div>
+  </article>
+  }@else {
+  <div class="flex flex-col items-center gap-4">
+    <ui-title [heading]="Heading.h2">Producto no encontrado</ui-title>
+    <p-button
+      label="Volver a la lista de productos"
+      severity="secondary"
+      size="small"
+      [outlined]="true"
+      (onClick)="back()"
+    ></p-button>
+  </div>
+  }
+</section>

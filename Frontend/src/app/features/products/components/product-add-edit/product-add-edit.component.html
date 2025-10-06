@@ -1,0 +1,108 @@
+<form class="flex flex-col gap-4" [formGroup]="productForm()" (submit)="submit()">
+  <p-message class="pt-1" severity="info">
+    <ng-template #icon>
+      <ui-icon name="lucideInfo"></ui-icon>
+    </ng-template>
+    <span class="ml-2 text-sm">Por favor, complete los campos obligatorios (*)</span>
+  </p-message>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <label
+        for="name"
+        class="text-sm font-semibold after:content-['*'] after:ml-1 after:text-red-500"
+        >Nombre</label
+      >
+      <input
+        pInputText
+        inputId="name"
+        type="text"
+        placeholder="Ej: Laptop HP"
+        formControlName="name"
+      />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="category" class="text-sm font-semibold">Categoría</label>
+      <p-select
+        [options]="categories()"
+        inputId="category"
+        optionLabel="name"
+        optionValue="name"
+        placeholder="Seleccione una categoría"
+        formControlName="category"
+      />
+      <small class="text-sx text-gray-500">Opcional: categoría del producto</small>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="description" class="text-sm font-semibold">Descripción</label>
+      <textarea
+        pTextarea
+        inputId="description"
+       
+        placeholder="Describa el producto..."
+        class="max-h-[152px]! overflow-y-auto!"
+        [autoResize]="true"
+        formControlName="description"
+      ></textarea>
+      <small class="text-sx text-gray-500">Opcional: descripción del producto</small>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="flex flex-col gap-2">
+        <label
+          for="price"
+          class="text-sm font-semibold after:content-['*'] after:ml-1 after:text-red-500"
+          >Precio</label
+        >
+        <p-inputnumber
+          mode="currency"
+          inputId="price"
+          currency="COP"
+          placeholder="0.00"
+          [showButtons]="true"
+          formControlName="price"
+        />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label
+          for="stock"
+          class="text-sm font-semibold after:content-['*'] after:ml-1 after:text-red-500"
+          >Stock</label
+        >
+        <p-inputnumber
+          inputId="stock"
+          [min]="0"
+          [showButtons]="true"
+          placeholder="0"
+          formControlName="stock"
+        />
+      </div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="urlImage" class="text-sm font-semibold">URL de la imagen</label>
+      <input
+        pInputText
+        id="urlImage"
+        type="url"
+        placeholder="https://example.com/imagen.jpg"
+        formControlName="urlImage"
+      />
+      <small class="text-sx text-gray-500">Opcional: URL de la imagen del producto</small>
+    </div>
+  </div>
+  <footer class="flex items-center justify-end gap-2">
+    <p-button
+      label="Cancelar"
+      size="small"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="closeDialog()"
+    />
+    <p-button
+      label="Guardar producto"
+      size="small"
+      type="submit"
+      [loading]="productCreateQuery.isPending() || productUpdateQuery.isPending()"
+      [disabled]="productForm().invalid"
+    />
+  </footer>
+</form>
+<p-toast />
